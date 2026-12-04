@@ -1,0 +1,260 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+
+<link name="world"/>
+<joint name="fixed" type="fixed">
+  <parent link="world"/>
+  <child link="base_link"/>
+</joint>
+
+<link name="base_link">
+
+  <visual>
+      <geometry>
+        <mesh filename="package://arm_control/meshes/base.stl.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <origin rpy="1.57 0.0 0.0" xyz="0.0 0.0 0.0"/>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+  </visual>
+
+  <collision>
+    <geometry>
+      <mesh filename="package://arm_control/meshes/base.stl.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.57 0.0 0.0"/>
+  </collision>
+
+  <inertial>
+  <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  <mass value="0.0001"/> <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+  </inertial>
+
+</link>
+
+<joint name="base_to_link1" type="revolute">
+  <parent link="base_link"/>
+  <child link="link1"/>
+  <origin xyz="0.0 0.0 0.079" rpy="0.0 0.0 0.0"/>
+  <axis xyz="0.0 0.0 1.0"/>
+  <limit lower="-3.14" upper="3.14" effort="1000" velocity="2"/>
+  <dynamics damping="5.0" friction="1.0"/>
+</joint>
+
+<link name="link1">
+  <visual>
+    <origin xyz="0.0 0.0 0.1" rpy="1.57 0.0 0.0"/>
+    <geometry>
+      <mesh filename="package://arm_control/meshes/link1.stl.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="red">
+      <color rgba="1.0 0.0 0.0 1.0"/>
+    </material>
+  </visual>
+
+  <collision>
+  <geometry>
+    <mesh filename="package://arm_control/meshes/link1.stl.stl" scale="0.001 0.001 0.001"/>
+  </geometry>
+  <origin xyz="0.0 0.0 0.0" rpy="1.57 0.0 0.0"/>
+  </collision>
+
+  <inertial>
+  <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  <mass value="0.0001"/> <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+  </inertial>
+
+</link>
+
+<joint name="link1_to_link2" type="revolute">
+  <origin xyz="0.0 0.0 0.45" rpy="0.0 0.0 0.0"/>
+  <parent link="link1"/>
+  <child link="link2"/>
+  <axis xyz="0.0 1.0 0.0"/>
+  <limit lower="-1.57" upper="1.57" effort="1000" velocity="10"/>
+</joint>
+
+
+<link name="link2">
+  <visual name="">
+    <origin xyz="0.0 0.0 0.0" rpy="3.14 0.0 0.0"/>
+    <geometry>
+      <mesh filename="package://arm_control/meshes/link2.stl.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="grey">
+      <color rgba="1.0 0.0 0.0 1.0"/>
+    </material>
+  </visual>
+
+  <collision>
+  <geometry>
+    <mesh filename="package://arm_control/meshes/link3.stl.stl" scale="0.001 0.001 0.001"/>
+  </geometry>
+  <origin xyz="0.0 0.0 0.0" rpy="1.57 0.0 0.0"/>
+  </collision>
+
+  <inertial>
+  <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  <mass value="0.0001"/> <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+  </inertial>  
+
+</link>
+
+<joint name="link2_to_link3" type="revolute">
+  <origin xyz="0.01 0.0 0.512" rpy="4.71 0.0 0.0"/>
+  <parent link="link2"/>
+  <child link="link3"/>
+  <axis xyz="0.0 0.0 1.0"/>
+  <limit lower="-0.785" upper="0.785" effort="10" velocity="1"/>
+</joint>
+
+<link name="link3">
+  <visual>
+    <origin xyz="-0.104 -0.14 0.001" rpy="3.14 0.0 0.0"/>
+    <geometry>
+      <mesh filename="package://arm_control/meshes/link3.stl.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="green">
+      <color rgba="0 1 0 1"/>
+    </material>
+  </visual>
+
+  <collision>
+  <geometry>
+    <mesh filename="package://arm_control/meshes/link3.stl.stl" scale="0.001 0.001 0.001"/>
+  </geometry>
+  <origin xyz="0.0 0.0 0.0" rpy="1.57 0.0 0.0"/>
+  </collision>
+
+  <inertial>
+  <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  <mass value="0.0001"/> <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+  </inertial>
+
+</link>
+
+<joint name="link3_to_link4" type="revolute">
+  <origin xyz="0.42 -0.15 -0.01" rpy="0.0 0.0 0.0"/>
+  <parent link="link3"/>
+  <child link="link4"/>
+  <axis xyz="0.0 0.0 1.0"/>
+  <limit lower="-0.785" upper="0.785" effort="10" velocity="1"/>
+</joint>
+
+<link name="link4">
+  <visual>
+    <origin xyz="-0.08 0.01 0.0  " rpy="0.0 0.0 0.0"/>
+    <geometry>
+      <mesh filename="package://arm_control/meshes/link4.stl.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="red">
+      <color rgba="1.0 0.0 0.0 1.0"/>
+    </material>
+  </visual>
+
+  <collision>
+  <geometry>
+    <mesh filename="package://arm_control/meshes/link4.stl.stl" scale="0.001 0.001 0.001"/>
+  </geometry>
+  <origin xyz="0.0 0.0 0.0" rpy="1.57 0.0 0.0"/>
+  </collision>
+
+  <inertial>
+  <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+  <mass value="0.0001"/> <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+  </inertial>
+
+</link> 
+
+  <!-- <gazebo>
+    <plugin name="gazebo_ros_joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+
+      <update_rate>20</update_rate>
+      <joint_name>base_to_link1</joint_name>
+      <joint_name>link1_to_link2</joint_name>
+      <joint_name>link2_to_link3</joint_name>
+      <joint_name>link3_to_link4</joint_name>
+
+    </plugin> 
+  </gazebo>
+
+  <gazebo>
+  <plugin name="gazebo_ros_joint_pose_trajectory" filename="libgazebo_ros_joint_pose_trajectory.so">
+    <ros>
+      <remapping>set_joint_trajectory:=set_joint_trajectory</remapping>
+    </ros>
+    <frame_id>base_link</frame_id>
+  </plugin>
+</gazebo> -->
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Green</material>
+  </gazebo>
+
+  <gazebo reference="link1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="link2">
+    <material>Gazebo/Green</material>
+  </gazebo>
+
+  <gazebo reference="link3">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="link4">
+    <material>Gazebo/Green</material>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(find arm_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="base_to_link1">
+      <command_interface name="position">
+      <param name="min">-3.14</param>
+      <param name="max">3.14</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="link1_to_link2">
+      <command_interface name="position">
+      <param name="min">-1.57</param>
+      <param name="max">1.57</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="link2_to_link3">
+      <command_interface name="position">
+      <param name="min">-0.785</param>
+      <param name="max">0.785</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="link3_to_link4">
+      <command_interface name="position">
+      <param name="min">-0.785</param>
+      <param name="max">0.785</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    
+  </ros2_control>
+
+</robot>
